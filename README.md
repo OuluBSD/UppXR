@@ -42,7 +42,7 @@ git clone --depth 1 https://github.com/ultimatepp/ultimatepp.git
 
 # Materialize patched upstream U++ packages
 cd BazaarCore
-../UppBuilder/uppbuilder --apply-patches --upstream "$PWD/../ultimatepp/uppsrc" --applied-patches "$PWD/patched-uppsrc" -v
+../UppBuilder/uppbuilder --apply-patches --upstream "$PWD/../ultimatepp/uppsrc" --staged-dir "$PWD/staged/uppsrc" -v
 
 # Build and execute test suite
 cd ../UppXR
