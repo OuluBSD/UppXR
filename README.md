@@ -16,17 +16,18 @@ Part of the [OuluBSD](https://github.com/OuluBSD) project.
 | **SoftHMD** | Multi-vendor HMD driver subsystem (Oculus Rift DK1/DK2/CV1, HTC Vive, PSVR, WMR, Deepoon, NOLO VR) with fallback stubs for headless CI. |
 | **SoftRend** | High-performance software 3D rasterizer with multi-threaded scanline rendering, Z-buffering, perspective-correct texturing, and `SoftFramebuffer`. |
 | **SoftPhys** | 3D rigid-body dynamics, collision detection, and constraint solver built on ODE abstractions. |
-| **SoftGraphics** | Software graphics primitives, lighting models, and raster drawing pipeline. |
 | **VirtualGui3D** | Interactive 3D spatial user interfaces, raycast pointer interactions, and 2D-in-3D GUI control projection. |
 | **XRClient & XRServer** | Networked XR protocol and streaming client/server architecture for ultra-low-latency remote rendering and input sync (includes Android XRServer). |
-| **ComputerVision** | Feature detection (ORB), optical tracking, camera calibration, and visual-inertial odometry helpers. |
 | **Draw/Camera & Draw/Video** | Camera capture abstractions and `libv4l2` hardware plugin for live optical sensor feeds. |
+
+Computer vision comes from [ComputerVision](https://github.com/OuluBSD/ComputerVision) and the software
+graphics HAL from [SoftGraphics](https://github.com/OuluBSD/SoftGraphics); UppXR no longer carries copies.
 
 ---
 
 ## Building & Verification
 
-`UppXR` uses [UppBuilder](https://github.com/OuluBSD/UppBuilder) along with [BazaarCore](https://github.com/OuluBSD/BazaarCore) and [UppGeometry](https://github.com/OuluBSD/UppGeometry):
+`UppXR` uses [UppBuilder](https://github.com/OuluBSD/UppBuilder) along with [BazaarCore](https://github.com/OuluBSD/BazaarCore) [UppGeometry](https://github.com/OuluBSD/UppGeometry) and [ComputerVision](https://github.com/OuluBSD/ComputerVision):
 
 ```bash
 # Clone dependencies
@@ -34,6 +35,7 @@ git clone https://github.com/OuluBSD/UppBootstrap.git
 git clone https://github.com/OuluBSD/UppBuilder.git
 git clone https://github.com/OuluBSD/BazaarCore.git
 git clone https://github.com/OuluBSD/UppGeometry.git
+git clone https://github.com/OuluBSD/ComputerVision.git
 git clone --depth 1 https://github.com/ultimatepp/ultimatepp.git
 
 # Bootstrap build tools
@@ -46,7 +48,7 @@ cd BazaarCore
 
 # Build and execute test suite
 cd ../UppXR
-../UppBuilder/uppbuilder tests/XRCheck --bazaarcore "$PWD/../BazaarCore" --uppgeometry "$PWD/../UppGeometry" -v
+../UppBuilder/uppbuilder tests/XRCheck --bazaarcore "$PWD/../BazaarCore" --uppgeometry "$PWD/../UppGeometry" -a "$PWD/../ComputerVision" -v
 ./bin/XRCheck
 ```
 

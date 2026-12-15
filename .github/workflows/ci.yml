@@ -52,16 +52,27 @@ jobs:
           repository: OuluBSD/BazaarCore
           path: BazaarCore
 
+      - name: Checkout ComputerVision
+        uses: actions/checkout@v4
+        with:
+          repository: OuluBSD/ComputerVision
+          path: ComputerVision
+
       - name: Checkout UppGeometry
         uses: actions/checkout@v4
         with:
           repository: OuluBSD/UppGeometry
           path: UppGeometry
 
+      - name: Read pinned upstream revision
+        id: pin
+        run: echo "rev=$(sed -n 's/^upstream_rev=//p' BazaarCore/upstream.lock)" >> "$GITHUB_OUTPUT"
+
       - name: Checkout Upstream U++ (ultimatepp)
         uses: actions/checkout@v4
         with:
           repository: ultimatepp/ultimatepp
+          ref: ${{ steps.pin.outputs.rev }}
           path: ultimatepp
           sparse-checkout: |
             mkumk_blitz.cpp
@@ -114,7 +125,7 @@ jobs:
       - name: Build & Run XRCheck (${{ matrix.bm }})
         run: |
           cd UppXR
-          uppbuilder tests/XRCheck -m ${{ matrix.bm }} --bazaarcore "$GITHUB_WORKSPACE/BazaarCore" --uppgeometry "$GITHUB_WORKSPACE/UppGeometry" -v
+          uppbuilder tests/XRCheck -m ${{ matrix.bm }} --bazaarcore "$GITHUB_WORKSPACE/BazaarCore" --uppgeometry "$GITHUB_WORKSPACE/UppGeometry" -a "$GITHUB_WORKSPACE/ComputerVision" -v
           ./bin/XRCheck
 
   build-windows:
@@ -145,16 +156,28 @@ jobs:
           repository: OuluBSD/BazaarCore
           path: BazaarCore
 
+      - name: Checkout ComputerVision
+        uses: actions/checkout@v4
+        with:
+          repository: OuluBSD/ComputerVision
+          path: ComputerVision
+
       - name: Checkout UppGeometry
         uses: actions/checkout@v4
         with:
           repository: OuluBSD/UppGeometry
           path: UppGeometry
 
+      - name: Read pinned upstream revision
+        id: pin
+        shell: bash
+        run: echo "rev=$(sed -n 's/^upstream_rev=//p' BazaarCore/upstream.lock)" >> "$GITHUB_OUTPUT"
+
       - name: Checkout Upstream U++ (ultimatepp)
         uses: actions/checkout@v4
         with:
           repository: ultimatepp/ultimatepp
+          ref: ${{ steps.pin.outputs.rev }}
           path: ultimatepp
           sparse-checkout: |
             mkumk_blitz.cpp
@@ -228,5 +251,5 @@ jobs:
         shell: cmd
         run: |
           cd UppXR
-          uppbuilder.exe tests/XRCheck -m MSVS22x64 --bazaarcore "%GITHUB_WORKSPACE%\BazaarCore" --uppgeometry "%GITHUB_WORKSPACE%\UppGeometry" -v
+          uppbuilder.exe tests/XRCheck -m MSVS22x64 --bazaarcore "%GITHUB_WORKSPACE%\BazaarCore" --uppgeometry "%GITHUB_WORKSPACE%\UppGeometry" -a "%GITHUB_WORKSPACE%\ComputerVision" -v
           bin\XRCheck.exe

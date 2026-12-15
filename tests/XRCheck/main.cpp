@@ -7,6 +7,7 @@
 #include <iostream>
 
 using namespace Upp;
+namespace Upp { extern bool NoMemoryLeaksCheck; }
 
 static int failed_count = 0;
 
