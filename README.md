@@ -36,6 +36,7 @@ git clone https://github.com/OuluBSD/UppBuilder.git
 git clone https://github.com/OuluBSD/BazaarCore.git
 git clone https://github.com/OuluBSD/UppGeometry.git
 git clone https://github.com/OuluBSD/ComputerVision.git
+git clone https://github.com/OuluBSD/VFS.git
 git clone --depth 1 https://github.com/ultimatepp/ultimatepp.git
 
 # Bootstrap build tools
@@ -48,7 +49,7 @@ cd BazaarCore
 
 # Build and execute test suite
 cd ../UppXR
-../UppBuilder/uppbuilder tests/XRCheck --bazaarcore "$PWD/../BazaarCore" --uppgeometry "$PWD/../UppGeometry" -a "$PWD/../ComputerVision" -v
+../UppBuilder/uppbuilder tests/XRCheck --bazaarcore "$PWD/../BazaarCore" --uppgeometry "$PWD/../UppGeometry" -a "$PWD/../ComputerVision" -a "$PWD/../VFS/uppsrc" -v
 ./bin/XRCheck
 ```
 

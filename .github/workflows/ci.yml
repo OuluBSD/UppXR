@@ -52,6 +52,12 @@ jobs:
           repository: OuluBSD/BazaarCore
           path: BazaarCore
 
+      - name: Checkout VFS
+        uses: actions/checkout@v4
+        with:
+          repository: OuluBSD/VFS
+          path: VFS
+
       - name: Checkout ComputerVision
         uses: actions/checkout@v4
         with:
@@ -125,7 +131,7 @@ jobs:
       - name: Build & Run XRCheck (${{ matrix.bm }})
         run: |
           cd UppXR
-          uppbuilder tests/XRCheck -m ${{ matrix.bm }} --bazaarcore "$GITHUB_WORKSPACE/BazaarCore" --uppgeometry "$GITHUB_WORKSPACE/UppGeometry" -a "$GITHUB_WORKSPACE/ComputerVision" -v
+          uppbuilder tests/XRCheck -m ${{ matrix.bm }} --bazaarcore "$GITHUB_WORKSPACE/BazaarCore" --uppgeometry "$GITHUB_WORKSPACE/UppGeometry" -a "$GITHUB_WORKSPACE/ComputerVision" -a "$GITHUB_WORKSPACE/VFS/uppsrc" -v
           ./bin/XRCheck
 
   build-windows:
@@ -155,6 +161,12 @@ jobs:
         with:
           repository: OuluBSD/BazaarCore
           path: BazaarCore
+
+      - name: Checkout VFS
+        uses: actions/checkout@v4
+        with:
+          repository: OuluBSD/VFS
+          path: VFS
 
       - name: Checkout ComputerVision
         uses: actions/checkout@v4
@@ -251,5 +263,5 @@ jobs:
         shell: cmd
         run: |
           cd UppXR
-          uppbuilder.exe tests/XRCheck -m MSVS22x64 --bazaarcore "%GITHUB_WORKSPACE%\BazaarCore" --uppgeometry "%GITHUB_WORKSPACE%\UppGeometry" -a "%GITHUB_WORKSPACE%\ComputerVision" -v
+          uppbuilder.exe tests/XRCheck -m MSVS22x64 --bazaarcore "%GITHUB_WORKSPACE%\BazaarCore" --uppgeometry "%GITHUB_WORKSPACE%\UppGeometry" -a "%GITHUB_WORKSPACE%\ComputerVision" -a "%GITHUB_WORKSPACE%\VFS\uppsrc" -v
           bin\XRCheck.exe
