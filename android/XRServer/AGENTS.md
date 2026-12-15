@@ -18,11 +18,11 @@ atomically and accepts `cube` and `grid` objects. The most recently accepted
 snapshot stays rendered if the client disconnects.
 
 ## Reverse Client Discovery
-XRServer also scans the active `192.168.x.0/24` Wi-Fi subnet for an XRClient
-TCP listener on port 8889. It tries the last discovered client first on later
-launches, then scans the subnet if that host is unavailable. The reverse socket
-uses the same JSON protocol as inbound connections and lets a desktop client
-work around a network that blocks inbound phone connections.
+XRServer also scans the active Wi-Fi subnet for an XRClient TCP listener on
+port 8889 when the phone has a `192.168.*` address. It tries the last discovered
+client first on later launches, then scans the subnet if that host is unavailable.
+The reverse socket uses the same JSON protocol as inbound connections and lets a
+desktop client work around a network that blocks inbound phone connections.
 
 ## Optical Pose Mapping
 The AR helmet has the phone tilted 45 degrees down and reflects the display
